@@ -525,8 +525,8 @@ function renderServices(){
       <div style="font-size:13px; color:var(--green); opacity:.8; margin-bottom:14px; line-height:1.6;">
         Set the date range bookings are open for, and the available hours per day of the week. Turn off any day you don't take appointments.
       </div>
-      <div class="field"><label>Start Date</label><input type="date" id="bs-start-date" value="${bs.startDate || todayStr()}"></div>
-      <div class="field"><label>End Date</label><input type="date" id="bs-end-date" value="${bs.endDate || ''}"></div>
+      <div class="field"><label>Start Date</label><input type="date" id="bs-start-date" value="${escapeHtml(bs.startDate || todayStr())}"></div>
+      <div class="field"><label>End Date</label><input type="date" id="bs-end-date" value="${escapeHtml(bs.endDate || '')}"></div>
       <div class="field">
         <label>Slot Duration</label>
         <select id="bs-slot-minutes">
@@ -545,9 +545,9 @@ function renderServices(){
           <label style="display:flex; align-items:center; gap:8px; width:110px; font-size:13px; font-weight:600; color:var(--green);">
             <input type="checkbox" class="bs-day-toggle" data-day="${d.key}" ${isOn?'checked':''}> ${d.label}
           </label>
-          <input type="time" class="bs-day-start" data-day="${d.key}" value="${day.start || '10:00'}" style="flex:1; ${isOn?'':'opacity:.4;'}" ${isOn?'':'disabled'}>
+          <input type="time" class="bs-day-start" data-day="${d.key}" value="${escapeHtml(day.start || '10:00')}" style="flex:1; ${isOn?'':'opacity:.4;'}" ${isOn?'':'disabled'}>
           <span style="opacity:.5; font-size:12px;">to</span>
-          <input type="time" class="bs-day-end" data-day="${d.key}" value="${day.end || '17:00'}" style="flex:1; ${isOn?'':'opacity:.4;'}" ${isOn?'':'disabled'}>
+          <input type="time" class="bs-day-end" data-day="${d.key}" value="${escapeHtml(day.end || '17:00')}" style="flex:1; ${isOn?'':'opacity:.4;'}" ${isOn?'':'disabled'}>
         </div>`;
       }).join('')}
       <button class="btn btn-gold btn-block" data-action="save-booking-settings" style="margin-top:16px;">Save Booking Window</button>
